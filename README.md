@@ -6,6 +6,8 @@ A production-ready Snowflake development playground optimized for AI-assisted de
 
 - **Snowpark Python SDK** - Modern DataFrame API for data processing (like pandas/PySpark)
 - **Snowflake CLI** - Command-line tool for Snowflake operations
+- **MCP Server Integration** - Connect Claude Code directly to Snowflake (no Python needed!)
+- **Demand Forecasting ML** - Complete ML pipeline example using Snowpark
 - **Modular design** - Copy `snowflake/` to any project
 - **Working examples** - Real-world usage patterns
 - **UV package management** - Modern, fast Python dependency management
@@ -81,6 +83,11 @@ See [snowflake/CLI_GUIDE.md](snowflake/CLI_GUIDE.md) for full CLI documentation.
 ├── README.md                    # This file
 ├── .env.example                 # Credentials template
 ├── .gitignore                   # Excludes .env and artifacts
+├── .mcp/                        # MCP Server setup
+│   ├── README.md               # MCP setup guide
+│   ├── snowflake_mcp_setup.sql # SQL setup script
+│   ├── YOUR_MCP_CREDENTIALS.md # Your credentials (if configured)
+│   └── tools_config.yaml       # Tool permissions reference
 ├── snowflake/                   # Self-contained Snowpark module
 │   ├── README.md               # Full Snowpark guide
 │   ├── CLI_GUIDE.md            # Snowflake CLI guide
@@ -88,6 +95,11 @@ See [snowflake/CLI_GUIDE.md](snowflake/CLI_GUIDE.md) for full CLI documentation.
 │   └── snowflake_utils/        # The Python package
 │       ├── __init__.py
 │       └── connection.py       # SnowparkClient
+├── demand_forecasting/          # ML pipeline example
+│   ├── README.md               # Forecasting guide
+│   ├── 01_explore_data.py      # Data exploration
+│   ├── 02_train_model.py       # Model training
+│   └── 03_predict.py           # Predictions
 └── examples/                    # Working examples
     ├── README.md
     ├── basic_query.py
@@ -108,6 +120,52 @@ Run them:
 cd examples
 python basic_query.py
 ```
+
+## MCP Server (Model Context Protocol)
+
+**Connect Claude Code directly to Snowflake** - no Python scripts needed!
+
+### What You Get
+- ✅ Execute SQL queries directly from conversation
+- ✅ Search Snowflake documentation with Cortex Search
+- ✅ Secure OAuth authentication
+- ✅ Role-based access control
+
+### Quick Setup
+```bash
+# 1. Run the Snowflake setup script
+snow sql -c claude -f .mcp/snowflake_mcp_setup.sql
+
+# 2. Save the OAuth credentials from output
+
+# 3. Configure Claude Code with credentials
+# See .mcp/README.md for detailed instructions
+```
+
+**Full guide:** [.mcp/README.md](.mcp/README.md)
+
+## Demand Forecasting ML Pipeline
+
+Complete end-to-end ML example using **Snowpark** on the Tasty Bytes dataset.
+
+### What's Included
+- **Data Exploration** - Understand 10M+ records of food truck sales
+- **Model Training** - Baseline using 7-day rolling averages (MAE ~5.8)
+- **Predictions** - Forecast demand by location and menu item
+
+### Run It
+```bash
+# 1. Explore the data
+python demand_forecasting/01_explore_data.py
+
+# 2. Train the model
+python demand_forecasting/02_train_model.py
+
+# 3. Make predictions
+python demand_forecasting/03_predict.py
+```
+
+**Full guide:** [demand_forecasting/README.md](demand_forecasting/README.md)
 
 ## Use in Your Projects
 
@@ -159,11 +217,14 @@ For production, use key-pair authentication (see [snowflake/README.md](snowflake
 
 ## Documentation
 
+- **[.mcp/README.md](.mcp/README.md)** - MCP Server setup and configuration
+- **[demand_forecasting/README.md](demand_forecasting/README.md)** - ML pipeline guide
 - **[snowflake/README.md](snowflake/README.md)** - Comprehensive Snowpark guide
 - **[snowflake/CLI_GUIDE.md](snowflake/CLI_GUIDE.md)** - Snowflake CLI documentation
 - **[examples/README.md](examples/README.md)** - Examples overview
 - [Snowpark Python Docs](https://docs.snowflake.com/en/developer-guide/snowpark/python/index.html)
 - [Snowflake CLI Docs](https://docs.snowflake.com/en/developer-guide/snowflake-cli/index.html)
+- [MCP Protocol Spec](https://modelcontextprotocol.io)
 
 ## License
 
